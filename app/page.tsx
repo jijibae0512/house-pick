@@ -11,53 +11,6 @@ import {
   ArrowUpDown,
 } from "lucide-react";
 
-const data: [
-  number,
-  string,
-  string,
-  string,
-  string,
-  number,
-  number,
-  number,
-  number,
-][] = [
-  [
-    10024,
-    "연제구 연산동",
-    "연산역(1), 교대역(1), 교대사거리역(1)",
-    "상가",
-    "월세",
-    1000,
-    75,
-    34.56,
-    1,
-  ],
-];
-const title =
-  "오방맛길 초입 1층 상가 · 대단지 아파트 앞 소자본 고기집 창업 가능";
-const details = [
-  ["매물 종류", "일반음식점 (고깃집)"],
-  ["권리금", "1,500만원 (협의 가능)"],
-  ["실면적", "34.56㎡"],
-  ["연면적", "265㎡"],
-  ["층수", "지상 1층/지하1~2층"],
-  ["방", "0개"],
-  ["화장실", "내부 0개 · 외부 1개"],
-  ["주차", "불가"],
-  ["엘리베이터", "없음"],
-  ["테마", "상가중개"],
-  ["특징", "횡단보도 앞, 소자본 창업, 대단지 아파트"],
-  ["입주 가능일", "즉시"],
-  ["위반건축물 여부", "없음"],
-  ["지목", "대지"],
-  ["용도지역", "준주거지역"],
-  ["건축물 용도", "단독주택"],
-  ["허가일", "1979-09-04"],
-  ["사용승인일", "1979-12-27"],
-  ["방향", "남동향 (주된 출입구)"],
-];
-
 function money(n: number) {
   return [
     n >= 10000 ? Math.floor(n / 10000) + "억" : "",
@@ -66,20 +19,69 @@ function money(n: number) {
     .filter(Boolean)
     .join(" ");
 }
-const homes = data.map(
-  ([id, area, station, kind, deal, cost, rent, size, floor]) => ({
-    id,
-    area,
-    station,
-    kind,
-    deal,
-    cost,
-    rent,
-    size,
-    floor,
-    price: "보증금 " + money(cost) + "원 · 월세 " + rent + "만원",
-  }),
-);
+const data = [
+  {
+    id: 10027,
+    title: "연산동 오방맛길 중심 1층상가 시설완비",
+    station: "연산역(1), 교대역(1), 거제역(3)",
+    cost: 5000,
+    rent: 300,
+    size: 94.02,
+    premium: "5,000만원",
+    move: "협의",
+    details: [
+      ["대지면적", "188.4㎡"],
+      ["건축면적", "107.1㎡"],
+      ["연면적", "197.52㎡"],
+      ["층수", "지상 1층"],
+      ["화장실", "내부 1개"],
+      ["주차", "세대당 1대 / 전체 1대 주차 가능"],
+      ["테마", "프랜차이즈, 상가중개"],
+      ["특징", "역세권"],
+    ],
+  },
+  {
+    id: 10024,
+    title: "오방맛길 초입 1층 상가 · 대단지 아파트 앞 소자본 고기집 창업 가능",
+    station: "연산역(1), 교대역(1), 교대사거리역(1)",
+    cost: 1000,
+    rent: 75,
+    size: 34.56,
+    premium: "1,500만원 (협의 가능)",
+    move: "즉시",
+    details: [
+      ["연면적", "265㎡"],
+      ["층수", "지상 1층/지하1~2층"],
+      ["화장실", "내부 0개 · 외부 1개"],
+      ["주차", "불가"],
+      ["테마", "상가중개"],
+      ["특징", "횡단보도 앞, 소자본 창업, 대단지 아파트"],
+      ["건축물 용도", "단독주택"],
+      ["허가일", "1979-09-04"],
+      ["사용승인일", "1979-12-27"],
+      ["방향", "남동향 (주된 출입구)"],
+    ],
+  },
+];
+const homes = data.map((h) => ({
+  ...h,
+  area: "연제구 연산동",
+  kind: "상가",
+  deal: "월세",
+  price: "보증금 " + money(h.cost) + "원 · 월세 " + h.rent + "만원",
+  details: [
+    ["매물 종류", "일반음식점 (고깃집)"],
+    ["권리금", h.premium],
+    ["실면적", h.size + "㎡"],
+    ["입주 가능일", h.move],
+    ["방", "0개"],
+    ["엘리베이터", "없음"],
+    ["위반건축물 여부", "없음"],
+    ["지목", "대지"],
+    ["용도지역", "준주거지역"],
+    ...h.details,
+  ],
+}));
 export default function Home() {
   const [saved, save] = useState<number[]>([]);
   const [only, setOnly] = useState(false);
@@ -133,7 +135,10 @@ export default function Home() {
           .split(/\s+/)
           .every((word) =>
             (
-              title +
+              h.title +
+              " " +
+              h.details.flat().join(" ") +
+              " " +
               " 고깃집 일반음식점 " +
               h.id +
               " 부산 " +
@@ -281,15 +286,15 @@ export default function Home() {
                 <span className="badge">
                   <Store size={20} /> 상가 임대 · 매물번호 {h.id}
                 </span>
-                <strong>{title}</strong>부산 {h.area} · 실면적 {h.size}㎡ · 즉시
-                입주
+                <strong>{h.title}</strong>부산 {h.area} · 실면적 {h.size}㎡ ·
+                입주 {h.move}
                 <strong className="price">{h.price} (부가세 미포함)</strong>
-                권리금 1,500만원 (협의 가능)
+                권리금 {h.premium}
                 <div className="more">상세 정보 보기 →</div>
               </button>
               <button
                 className="like"
-                aria-label={h.area + " 찜"}
+                aria-label={h.id + " 찜"}
                 aria-pressed={saved.includes(h.id)}
                 onClick={() => toggle(h.id)}
               >
@@ -318,16 +323,18 @@ export default function Home() {
         </button>
         <div className="detail">
           매물번호 {home.id}
-          <strong>{title}</strong>
+          <strong>{home.title}</strong>
           부산 {home.area}
           <strong className="price">{home.price} (부가세 미포함)</strong>
           <dl>
-            {[...details, ["인근 지하철", home.station]].map(([key, value]) => (
-              <div key={key}>
-                <dt>{key}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
+            {[...home.details, ["인근 지하철", home.station]].map(
+              ([key, value]) => (
+                <div key={key}>
+                  <dt>{key}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ),
+            )}
           </dl>
           <button onClick={() => toggle(home.id)}>
             <Heart size={18} />
