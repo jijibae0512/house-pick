@@ -392,3 +392,177 @@ dd {
 dialog {
   max-height: 88dvh;
 }
+body {
+  --green: #6240df;
+  background: #f7f7fe;
+  color: #171934;
+}
+header,
+.filters > *,
+.card {
+  background: white;
+}
+header .row {
+  gap: 30px;
+}
+.music {
+  margin-left: auto;
+  padding: 10px 14px;
+  border-radius: 30px;
+  background: #f0edff;
+  color: var(--green);
+  font-size: 14px;
+}
+.music[aria-pressed="true"],
+form button,
+.brand svg,
+.filters button[aria-pressed="true"] {
+  background: linear-gradient(120deg, #4935ec, #9944f5);
+  color: white;
+}
+.brand svg {
+  padding: 6px;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+}
+.favorites {
+  margin: 0;
+}
+.favorites b {
+  background: #efeaff;
+}
+section {
+  background:
+    linear-gradient(90deg, #050e3ebf, transparent 78%),
+    url(/busan.png) center 49% / cover;
+}
+.hero {
+  padding: clamp(50px, 5vw, 90px) 0;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: bold 12px system-ui;
+  letter-spacing: 3px;
+  color: #d6caff;
+  margin-bottom: 14px;
+}
+.kicker:before {
+  content: "";
+  width: 32px;
+  height: 3px;
+  background: #ce9fff;
+}
+h1 {
+  font-size: clamp(29px, 4vw, 58px);
+}
+em {
+  font-style: normal;
+  background: linear-gradient(110deg, #b7caff, #ff9cec);
+  background-clip: text;
+  color: transparent;
+}
+form {
+  box-shadow:
+    0 0 0 5px #ffffff28,
+    0 8px 38px #11094e55;
+}
+.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card {
+  border: 1px solid #e3dff8;
+  box-shadow: 0 10px 32px #41348a0c;
+  background:
+    radial-gradient(ellipse at top right, #ede6ff, transparent 50%), white;
+  padding: 25px;
+  transition: 0.2s;
+  height: 100%;
+  color: #555970;
+}
+article:nth-child(even) .card {
+  background:
+    radial-gradient(ellipse at top right, #dceeff, transparent 50%), white;
+  --green: #2659d1;
+}
+.card:hover {
+  transform: translateY(-3px);
+}
+.headline {
+  color: #19192f;
+  min-height: 3em;
+  line-height: 1.45;
+}
+.badge {
+  font: 600 13px system-ui;
+  color: #73788f;
+  gap: 12px;
+}
+.badge i {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-style: normal;
+  background: var(--green);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 9px;
+}
+.like {
+  background: white;
+  border-radius: 50%;
+  padding: 8px;
+  top: 19px;
+  right: 20px;
+}
+.more {
+  border-top: 1px solid #edeafa;
+  padding-top: 14px;
+  justify-content: space-between;
+}
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .headline {
+    min-height: 0;
+  }
+  .music span {
+    display: none;
+  }
+  header .row {
+    gap: 12px;
+  }
+  .music {
+    padding: 9px;
+  }
+  .card {
+    padding: 18px;
+    font-size: 14px;
+  }
+  .like {
+    top: 13px;
+    right: 12px;
+  }
+  .price {
+    font-size: 15px;
+  }
+  section {
+    background-position: 75% center;
+    background-image:
+      linear-gradient(90deg, #070c3fdd, #13094833), url(/busan.png);
+  }
+  .hero p {
+    text-shadow: 0 1px 6px #000;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 4px;
+  }
+  .favorites {
+    font-size: 13px;
+    gap: 4px;
+  }
+}

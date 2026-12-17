@@ -2,6 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import {
   House,
+  Music2,
+  Pause,
+  ArrowUpRight,
   Heart,
   Search,
   MapPin,
@@ -83,6 +86,8 @@ const homes = data.map((h) => ({
   ],
 }));
 export default function Home() {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
   const [saved, save] = useState<number[]>([]);
   const [only, setOnly] = useState(false);
 
@@ -175,6 +180,28 @@ export default function Home() {
             매물 찾기
           </button>
           <button
+            className="music"
+            aria-label={playing ? "음악 일시정지" : "배경음악 재생"}
+            aria-pressed={playing}
+            onClick={() => {
+              const a = audio.current!;
+              a.volume = 0.38;
+              if (a.paused) void a.play().catch(() => setPlaying(false));
+              else a.pause();
+            }}
+          >
+            {playing ? <Pause size={18} /> : <Music2 size={18} />}
+            <span>{playing ? "일시정지" : "배경음악"}</span>
+          </button>
+          <audio
+            ref={audio}
+            loop
+            preload="none"
+            src="/night.mp3"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+          />
+          <button
             className="favorites"
             aria-pressed={only}
             onClick={() => browse(true)}
@@ -187,7 +214,10 @@ export default function Home() {
       {!only && (
         <section>
           <div className="wrap hero">
-            <h1>부산 상가 찾기</h1>
+            <div className="kicker">BUSAN　/　COMMERCIAL</div>
+            <h1>
+              부산에서 찾는 <em>내 가게</em>
+            </h1>
             <p>동네와 역 이름으로 상가를 찾아보세요.</p>
 
             <form
@@ -199,7 +229,7 @@ export default function Home() {
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
             >
-              <MapPin color="#00866f" />
+              <MapPin color="#6641ea" />
               <input
                 type="search"
                 aria-label="매물 검색"
@@ -284,13 +314,18 @@ export default function Home() {
                 }}
               >
                 <span className="badge">
-                  <Store size={20} /> 상가 임대 · 매물번호 {h.id}
+                  <i>
+                    <Store size={17} /> 상가 임대
+                  </i>{" "}
+                  No. {h.id}
                 </span>
-                <strong>{h.title}</strong>부산 {h.area} · 실면적 {h.size}㎡ ·
-                입주 {h.move}
+                <strong className="headline">{h.title}</strong>부산 {h.area} ·
+                실면적 {h.size}㎡ · 입주 {h.move}
                 <strong className="price">{h.price} (부가세 미포함)</strong>
                 권리금 {h.premium}
-                <div className="more">상세 정보 보기 →</div>
+                <div className="more">
+                  상세 정보 보기 <ArrowUpRight size={19} />
+                </div>
               </button>
               <button
                 className="like"
