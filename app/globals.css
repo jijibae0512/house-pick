@@ -328,3 +328,67 @@ dialog::backdrop {
     top: 4px;
   }
 }
+section {
+  background: linear-gradient(115deg, #083936, #007866);
+}
+.hero {
+  padding: 42px 0;
+}
+.grid {
+  grid-template-columns: 1fr;
+}
+.card {
+  border: 1px solid #dce7e4;
+  border-radius: 18px;
+  padding: clamp(17px, 3vw, 32px);
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.card:hover {
+  border-color: var(--green);
+}
+.badge,
+.more {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-weight: 650;
+  color: var(--green);
+}
+.more {
+  margin-top: 20px;
+}
+.like {
+  color: var(--green);
+  top: 14px;
+  right: 14px;
+}
+.like svg {
+  filter: none;
+  fill: none;
+}
+.price {
+  color: var(--green);
+  font-size: 17px;
+}
+.detail {
+  word-break: keep-all;
+  line-height: 1.55;
+}
+dl > div {
+  display: grid;
+  grid-template-columns: 105px auto;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+dt {
+  color: #566861;
+}
+dd {
+  margin: 0;
+}
+dialog {
+  max-height: 88dvh;
+}

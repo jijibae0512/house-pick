@@ -5,8 +5,7 @@ import {
   Heart,
   Search,
   MapPin,
-  ChevronLeft,
-  ChevronRight,
+  Store,
   X,
   RotateCcw,
   ArrowUpDown,
@@ -23,16 +22,42 @@ const data: [
   number,
   number,
 ][] = [
-  [7, "성동구 성수동", "서울숲역", "아파트", "전세", 48000, 0, 59, 12],
-  [4, "마포구 연남동", "홍대입구역", "오피스텔", "월세", 1000, 85, 32, 6],
-  [6, "강남구 청담동", "청담역", "빌라", "매매", 125000, 0, 84, 3],
-  [3, "용산구 한남동", "한강진역", "아파트", "전세", 65000, 0, 74, 8],
-  [5, "종로구 평창동", "경복궁역", "단독주택", "매매", 198000, 0, 172, 2],
-  [2, "송파구 잠실동", "잠실역", "아파트", "월세", 5000, 140, 49, 15],
-  [1, "서초구 내곡동", "청계산입구역", "단독주택", "매매", 156000, 0, 142, 2],
-  [8, "은평구 진관동", "구파발역", "단독주택", "전세", 72000, 0, 122, 2],
-  [9, "강남구 자곡동", "수서역", "단독주택", "월세", 20000, 280, 128, 2],
+  [
+    10024,
+    "연제구 연산동",
+    "연산역(1), 교대역(1), 교대사거리역(1)",
+    "상가",
+    "월세",
+    1000,
+    75,
+    34.56,
+    1,
+  ],
 ];
+const title =
+  "오방맛길 초입 1층 상가 · 대단지 아파트 앞 소자본 고기집 창업 가능";
+const details = [
+  ["매물 종류", "일반음식점 (고깃집)"],
+  ["권리금", "1,500만원 (협의 가능)"],
+  ["실면적", "34.56㎡"],
+  ["연면적", "265㎡"],
+  ["층수", "지상 1층/지하1~2층"],
+  ["방", "0개"],
+  ["화장실", "내부 0개 · 외부 1개"],
+  ["주차", "불가"],
+  ["엘리베이터", "없음"],
+  ["테마", "상가중개"],
+  ["특징", "횡단보도 앞, 소자본 창업, 대단지 아파트"],
+  ["입주 가능일", "즉시"],
+  ["위반건축물 여부", "없음"],
+  ["지목", "대지"],
+  ["용도지역", "준주거지역"],
+  ["건축물 용도", "단독주택"],
+  ["허가일", "1979-09-04"],
+  ["사용승인일", "1979-12-27"],
+  ["방향", "남동향 (주된 출입구)"],
+];
+
 function money(n: number) {
   return [
     n >= 10000 ? Math.floor(n / 10000) + "억" : "",
@@ -52,13 +77,13 @@ const homes = data.map(
     rent,
     size,
     floor,
-    price: deal + " " + money(cost) + (rent ? " / " + rent + "만" : ""),
+    price: "보증금 " + money(cost) + "원 · 월세 " + rent + "만원",
   }),
 );
 export default function Home() {
   const [saved, save] = useState<number[]>([]);
   const [only, setOnly] = useState(false);
-  const [slide, setSlide] = useState(0);
+
   const [text, input] = useState("");
   const [query, search] = useState("");
   const [deal, setDeal] = useState("전체");
@@ -70,7 +95,8 @@ export default function Home() {
   useEffect(() => {
     try {
       const ids = JSON.parse(localStorage.getItem("picks") || "[]");
-      if (Array.isArray(ids)) save(ids);
+      if (Array.isArray(ids))
+        save(homes.filter((h) => ids.includes(h.id)).map((h) => h.id));
     } catch {}
   }, []);
   function toggle(id: number) {
@@ -107,7 +133,10 @@ export default function Home() {
           .split(/\s+/)
           .every((word) =>
             (
-              "서울 " +
+              title +
+              " 고깃집 일반음식점 " +
+              h.id +
+              " 부산 " +
               h.area +
               " " +
               h.station +
@@ -151,17 +180,11 @@ export default function Home() {
         </div>
       </header>
       {!only && (
-        <section
-          style={{
-            backgroundImage:
-              "linear-gradient(90deg,#101712ad,transparent 94%),url(/" +
-              [2, 5, 7][slide] +
-              ".jpg)",
-          }}
-        >
+        <section>
           <div className="wrap hero">
-            <h1>내 취향에 딱 맞는 집</h1>
-            <p>서울의 다양한 매물을 한곳에서 만나보세요.</p>
+            <h1>부산 상가 찾기</h1>
+            <p>동네와 역 이름으로 상가를 찾아보세요.</p>
+
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -183,21 +206,6 @@ export default function Home() {
                 <Search />
               </button>
             </form>
-            <aside>
-              <button
-                aria-label="이전 사진"
-                onClick={() => setSlide((slide + 2) % 3)}
-              >
-                <ChevronLeft />
-              </button>
-              0{slide + 1}　/　03
-              <button
-                aria-label="다음 사진"
-                onClick={() => setSlide((slide + 1) % 3)}
-              >
-                <ChevronRight />
-              </button>
-            </aside>
           </div>
         </section>
       )}
@@ -208,7 +216,7 @@ export default function Home() {
               ? "찜한 매물"
               : query
                 ? "‘" + query + "’ 검색 결과"
-                : "서울 추천 매물"}{" "}
+                : "부산 상가 매물"}{" "}
             <b>{list.length}</b>
           </h2>
           <label>
@@ -270,12 +278,14 @@ export default function Home() {
                   modal.current?.showModal();
                 }}
               >
-                <img src={"/" + h.id + ".jpg"} alt={h.area + " 예시 사진"} />
-                <small>{h.kind}</small>
-                <strong>{h.price}</strong>서울 {h.area}
-                <div className="info">
-                  {h.station} · {h.size}㎡ · {h.floor}층
-                </div>
+                <span className="badge">
+                  <Store size={20} /> 상가 임대 · 매물번호 {h.id}
+                </span>
+                <strong>{title}</strong>부산 {h.area} · 실면적 {h.size}㎡ · 즉시
+                입주
+                <strong className="price">{h.price} (부가세 미포함)</strong>
+                권리금 1,500만원 (협의 가능)
+                <div className="more">상세 정보 보기 →</div>
               </button>
               <button
                 className="like"
@@ -296,9 +306,7 @@ export default function Home() {
             <button onClick={() => browse(false)}>전체 매물 보기</button>
           </div>
         )}
-        <footer>
-          HousePick　·　모든 매물 정보와 사진은 서비스 시연용 예시입니다.
-        </footer>
+        <footer>HousePick · 부산 상가</footer>
       </main>
       <dialog ref={modal} aria-label="매물 상세">
         <button
@@ -308,19 +316,19 @@ export default function Home() {
         >
           <X />
         </button>
-        <img src={"/" + home.id + ".jpg"} alt={home.area + " 예시 사진"} />
         <div className="detail">
-          {home.kind} · 예시 매물<strong>{home.price}</strong>
-          서울 {home.area} · {home.station}
-          <p>
-            전용면적 {home.size}㎡ (약 {Math.round(home.size / 3.3058)}평) ·{" "}
-            {home.floor}층
-          </p>
-          {home.rent > 0 && (
-            <p>
-              보증금 {money(home.cost)}원 · 월세 {home.rent}만원
-            </p>
-          )}
+          매물번호 {home.id}
+          <strong>{title}</strong>
+          부산 {home.area}
+          <strong className="price">{home.price} (부가세 미포함)</strong>
+          <dl>
+            {[...details, ["인근 지하철", home.station]].map(([key, value]) => (
+              <div key={key}>
+                <dt>{key}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
           <button onClick={() => toggle(home.id)}>
             <Heart size={18} />
             {saved.includes(home.id) ? "찜 해제" : "매물 찜하기"}
